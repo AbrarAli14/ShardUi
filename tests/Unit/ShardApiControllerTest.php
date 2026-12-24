@@ -31,7 +31,7 @@ final class ShardApiControllerTest extends TestCase
         parent::setUp();
 
         $this->cache = new Repository(new ArrayStore());
-        $this->dispatcher = new Dispatcher();
+        $this->dispatcher = $this->app->make(Dispatcher::class);
         $this->manager = new ShardManager($this->cache, $this->dispatcher);
         $this->app->instance(ShardManager::class, $this->manager);
 
