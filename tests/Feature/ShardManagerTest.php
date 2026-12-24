@@ -81,7 +81,8 @@ final class ShardManagerTest extends TestCase
         $active = $this->manager->startSession('session-active', 10);
         $expired = $this->manager->startSession('session-expired', 10);
 
-        $this->manager->teardownSession($expired);
+        // Simulate cache TTL expiry without removing the session from the index
+        $this->cache->forget('shard-ui:sessions:' . $expired);
 
         $purged = $this->manager->purgeExpiredSessions();
 

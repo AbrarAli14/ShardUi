@@ -64,6 +64,14 @@ final class ShardManager
         $this->logPayload($sessionId, $shardName);
     }
 
+    /**
+     * @return array{payloads: array<string, string>, user_id: ?int, created_at: mixed}|null
+     */
+    public function getSession(string $sessionId): ?array
+    {
+        return $this->cache->get($this->cacheKey($sessionId));
+    }
+
     public function getShardContent(string $sessionId, string $shardName): ?string
     {
         $session = $this->cache->get($this->cacheKey($sessionId));

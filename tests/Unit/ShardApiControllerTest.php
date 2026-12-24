@@ -8,9 +8,11 @@ use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Http\Request;
-use PHPUnit\Framework\TestCase;
+use Illuminate\Validation\ValidationException;
+use Orchestra\Testbench\TestCase;
 use Shard\Ui\Http\Controllers\ShardApiController;
 use Shard\Ui\Services\ShardManager;
+use Shard\Ui\ShardServiceProvider;
 
 final class ShardApiControllerTest extends TestCase
 {
@@ -19,6 +21,11 @@ final class ShardApiControllerTest extends TestCase
     private Dispatcher $dispatcher;
     private ShardApiController $controller;
 
+    protected function getPackageProviders($app): array
+    {
+        return [ShardServiceProvider::class];
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -26,6 +33,7 @@ final class ShardApiControllerTest extends TestCase
         $this->cache = new Repository(new ArrayStore());
         $this->dispatcher = new Dispatcher();
         $this->manager = new ShardManager($this->cache, $this->dispatcher);
+        $this->app->instance(ShardManager::class, $this->manager);
 
         // Mock QR code generator
         $qrGenerator = $this->createMock(\SimpleSoftwareIO\QrCode\Generator::class);
@@ -33,7 +41,9 @@ final class ShardApiControllerTest extends TestCase
         $qrGenerator->method('size')->willReturnSelf();
         $qrGenerator->method('generate')->willReturn('<svg>QR Code</svg>');
 
-        $this->controller = new ShardApiController($this->manager, $qrGenerator);
+        $this->app->bind(\SimpleSoftwareIO\QrCode\Generator::class, fn () => $qrGenerator);
+
+        $this->controller = new ShardApiController($this->manager);
     }
 
     public function test_create_session_creates_session_and_returns_data(): void
@@ -180,10 +190,8 @@ final class ShardApiControllerTest extends TestCase
             'html' => null,
         ]);
 
-        // The controller should handle this gracefully
-        // Since we're not using Laravel's validation in unit tests,
-        // we'll just ensure the method doesn't crash
-        $response = $this->controller->pushShard($request, $sessionId);
-        $this->assertNotNull($response);
+        $this->expectException(ValidationException::class);
+
+        $this->controller->pushShard($request, $sessionId);
     }
 }

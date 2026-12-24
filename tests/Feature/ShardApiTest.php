@@ -14,6 +14,7 @@ use Laravel\Sanctum\Sanctum;
 use Orchestra\Testbench\TestCase;
 use Shard\Ui\Http\Controllers\ShardApiController;
 use Shard\Ui\Services\ShardManager;
+use Shard\Ui\ShardServiceProvider;
 use Tests\TestCase as BaseTestCase;
 
 final class ShardApiTest extends TestCase
@@ -24,6 +25,11 @@ final class ShardApiTest extends TestCase
     private ShardManager $manager;
     private Dispatcher $dispatcher;
 
+    protected function getPackageProviders($app): array
+    {
+        return [ShardServiceProvider::class];
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -31,6 +37,7 @@ final class ShardApiTest extends TestCase
         $this->cache = new Repository(new ArrayStore());
         $this->dispatcher = $this->app->make(\Illuminate\Events\Dispatcher::class);
         $this->manager = new ShardManager($this->cache, $this->dispatcher);
+        $this->app->instance(ShardManager::class, $this->manager);
 
         // Mock QR generator
         $qrGenerator = $this->createMock(\SimpleSoftwareIO\QrCode\Generator::class);
