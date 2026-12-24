@@ -40,7 +40,7 @@ class FingerprintServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Load migrations from biometric subdirectory
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations/biometric');
+        $this->loadMigrationsFrom(__DIR__ . '/../../database/migrations/biometric');
 
         // TODO: Fix routes loading issue
         // $this->loadRoutesFrom(__DIR__ . '/../routes/api.php');
