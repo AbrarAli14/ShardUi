@@ -7,6 +7,7 @@
     <a href="https://packagist.org/packages/abrarali14/shard-ui"><img alt="Downloads" src="https://img.shields.io/packagist/dt/abrarali14/shard-ui.svg"></a>
     <a href="#"><img alt="PHP" src="https://img.shields.io/packagist/php-v/abrarali14/shard-ui.svg?color=blue"></a>
     <a href="#"><img alt="Laravel" src="https://img.shields.io/badge/Laravel-11+-ff2d20"></a>
+    <a href="https://github.com/AbrarAli14/ShardUi/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/AbrarAli14/ShardUi/actions/workflows/tests.yml/badge.svg"></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-0f172a"></a>
   </p>
   <p>Stream HTML “shards” to any device in real time. Build collaborative dashboards, remote controls, multi-screen presentations, and biometric-secured workflows without leaving Laravel.</p>
@@ -27,8 +28,6 @@
 | Real-time UI streaming | Laravel Reverb events + JS client |
 | Production-ready demo | `/docs` site with API explorer + biometrics |
 | Hardening & security | WebAuthn fingerprints, rate limits, telemetry |
-
----
 
 ---
 
@@ -115,7 +114,7 @@ final class DashboardController extends Controller
 ```php
 // API usage
 $token = auth()->user()->createToken('dashboard')->plainTextToken;
-$session = Http::withToken($token)->post('/api/shard/sessions')['data']['id']
+$session = Http::withToken($token)->post('/api/shard/sessions')['data']['id'];
 
 Http::withToken($token)->post("/api/shard/sessions/{$session}/shards", [
     'shard_name' => 'notifications',
