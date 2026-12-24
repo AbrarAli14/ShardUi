@@ -50,13 +50,6 @@
             "@php artisan migrate"
         ]
     },
-    "extra": {
-        "laravel": {
-            "providers": [
-                "Shard\\Ui\\ShardServiceProvider"
-            ]
-        }
-    },
     "support": {
         "issues": "https://github.com/AbrarAli14/ShardUi/issues",
         "source": "https://github.com/AbrarAli14/ShardUi"
